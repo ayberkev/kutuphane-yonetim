@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="tr">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Üye Listesi | Kütüphane YS</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+<nav class="navbar">
+    <div class="nav-brand">📚 Kütüphane YS</div>
+    <div class="nav-links">
+        <a th:href="@{/}">Ana Sayfa</a>
+        <a th:href="@{/kitaplar}">Kitaplar</a>
+        <a th:href="@{/uyeler}" class="active">Üyeler</a>
+    </div>
+</nav>
+<main class="container">
+    <div th:if="${basari}" class="alert alert-success" th:text="${basari}"></div>
+    <div th:if="${hata}" class="alert alert-danger" th:text="${hata}"></div>
+
+    <div class="page-header">
+        <h2>Üye Listesi <span class="badge" th:text="${toplamUye} + ' üye'"></span></h2>
+        <a th:href="@{/uyeler/yeni}" class="btn btn-primary">+ Yeni Üye</a>
+    </div>
+
+    <div class="table-wrapper">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>#</th><th>Ad Soyad</th><th>E-posta</th><th>Telefon</th><th>Durum</th><th>İşlem</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="uye : ${uyeler}">
+                    <td th:text="${uye.id}"></td>
+                    <td th:text="${uye.adSoyad}"></td>
+                    <td th:text="${uye.eposta}"></td>
+                    <td th:text="${uye.telefon}"></td>
+                    <td>
+                        <span th:if="${uye.aktif}" class="badge badge-ok">Aktif</span>
+                        <span th:unless="${uye.aktif}" class="badge badge-warn">Pasif</span>
+                    </td>
+                    <td class="actions">
+                        <a th:href="@{/uyeler/{id}/duzenle(id=${uye.id})}" class="btn btn-sm btn-outline">Düzenle</a>
+                        <a th:href="@{/uyeler/{id}/sil(id=${uye.id})}" class="btn btn-sm btn-danger"
+                           onclick="return confirm('Bu üyeyi silmek istediğinizden emin misiniz?')">Sil</a>
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(uyeler)}">
+                    <td colspan="6" class="empty-msg">Kayıtlı üye bulunamadı.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>

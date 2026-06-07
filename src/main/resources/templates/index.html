@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="tr">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Kütüphane Yönetim Sistemi</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-brand">📚 Kütüphane YS</div>
+    <div class="nav-links">
+        <a th:href="@{/}" class="active">Ana Sayfa</a>
+        <a th:href="@{/kitaplar}">Kitaplar</a>
+        <a th:href="@{/uyeler}">Üyeler</a>
+    </div>
+</nav>
+
+<main class="container">
+    <h1>Hoş Geldiniz</h1>
+    <p class="subtitle">İstanbul Beykent Üniversitesi — Kütüphane Yönetim Sistemi</p>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-number" th:text="${toplamKitap}">0</div>
+            <div class="stat-label">Toplam Kitap</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number" th:text="${toplamUye}">0</div>
+            <div class="stat-label">Kayıtlı Üye</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number" th:text="${oduncVerilen}">0</div>
+            <div class="stat-label">Ödünç Verilen</div>
+        </div>
+    </div>
+
+    <div class="quick-links">
+        <a th:href="@{/kitaplar/yeni}" class="btn btn-primary">+ Kitap Ekle</a>
+        <a th:href="@{/uyeler/yeni}" class="btn btn-secondary">+ Üye Kaydı</a>
+        <a th:href="@{/kitaplar}" class="btn btn-outline">Kitap Listesi</a>
+    </div>
+</main>
+
+</body>
+</html>

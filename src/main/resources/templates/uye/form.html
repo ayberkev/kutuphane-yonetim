@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="tr">
+<head>
+    <meta charset="UTF-8"/>
+    <title th:text="${baslik}">Üye Formu</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+<nav class="navbar">
+    <div class="nav-brand">📚 Kütüphane YS</div>
+    <div class="nav-links">
+        <a th:href="@{/}">Ana Sayfa</a>
+        <a th:href="@{/kitaplar}">Kitaplar</a>
+        <a th:href="@{/uyeler}" class="active">Üyeler</a>
+    </div>
+</nav>
+<main class="container">
+    <h2 th:text="${baslik}">Üye Formu</h2>
+    <form th:action="@{/uyeler/kaydet}" th:object="${uye}" method="post" class="form-card">
+        <input type="hidden" th:field="*{id}"/>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label>Ad *</label>
+                <input type="text" th:field="*{ad}" class="form-control"/>
+                <span class="field-error" th:if="${#fields.hasErrors('ad')}" th:errors="*{ad}"></span>
+            </div>
+            <div class="form-group">
+                <label>Soyad *</label>
+                <input type="text" th:field="*{soyad}" class="form-control"/>
+                <span class="field-error" th:if="${#fields.hasErrors('soyad')}" th:errors="*{soyad}"></span>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>E-posta *</label>
+            <input type="email" th:field="*{eposta}" class="form-control"/>
+            <span class="field-error" th:if="${#fields.hasErrors('eposta')}" th:errors="*{eposta}"></span>
+        </div>
+
+        <div class="form-group">
+            <label>Telefon * (10-11 hane)</label>
+            <input type="text" th:field="*{telefon}" class="form-control" placeholder="05xxxxxxxxx"/>
+            <span class="field-error" th:if="${#fields.hasErrors('telefon')}" th:errors="*{telefon}"></span>
+        </div>
+
+        <div class="form-group checkbox-group">
+            <label><input type="checkbox" th:field="*{aktif}"/> Aktif üye</label>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">💾 Kaydet</button>
+            <a th:href="@{/uyeler}" class="btn btn-outline">İptal</a>
+        </div>
+    </form>
+</main>
+</body>
+</html>

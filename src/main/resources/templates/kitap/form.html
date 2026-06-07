@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="tr">
+<head>
+    <meta charset="UTF-8"/>
+    <title th:text="${baslik} + ' | Kütüphane YS'">Form | Kütüphane YS</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-brand">📚 Kütüphane YS</div>
+    <div class="nav-links">
+        <a th:href="@{/}">Ana Sayfa</a>
+        <a th:href="@{/kitaplar}" class="active">Kitaplar</a>
+        <a th:href="@{/uyeler}">Üyeler</a>
+    </div>
+</nav>
+
+<main class="container">
+    <h2 th:text="${baslik}">Kitap Formu</h2>
+
+    <!--
+        th:object  : Formu Kitap nesnesine bağlar
+        th:action  : POST /kitaplar/kaydet
+        th:field   : Alanı nesnenin property'sine bağlar ve hata mesajlarını yönetir
+    -->
+    <form th:action="@{/kitaplar/kaydet}" th:object="${kitap}" method="post" class="form-card">
+
+        <!-- Güncelleme için gizli ID alanı -->
+        <input type="hidden" th:field="*{id}"/>
+
+        <div class="form-group">
+            <label>Kitap Adı *</label>
+            <input type="text" th:field="*{ad}" class="form-control"
+                   th:classappend="${#fields.hasErrors('ad')} ? 'error' : ''"/>
+            <span class="field-error" th:if="${#fields.hasErrors('ad')}" th:errors="*{ad}"></span>
+        </div>
+
+        <div class="form-group">
+            <label>Yazar *</label>
+            <input type="text" th:field="*{yazar}" class="form-control"
+                   th:classappend="${#fields.hasErrors('yazar')} ? 'error' : ''"/>
+            <span class="field-error" th:if="${#fields.hasErrors('yazar')}" th:errors="*{yazar}"></span>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label>ISBN *</label>
+                <input type="text" th:field="*{isbn}" class="form-control" maxlength="13"/>
+                <span class="field-error" th:if="${#fields.hasErrors('isbn')}" th:errors="*{isbn}"></span>
+            </div>
+            <div class="form-group">
+                <label>Yayın Yılı *</label>
+                <input type="number" th:field="*{yayinYili}" class="form-control"
+                       min="1000" max="2030"/>
+                <span class="field-error" th:if="${#fields.hasErrors('yayinYili')}" th:errors="*{yayinYili}"></span>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label>Kategori *</label>
+                <select th:field="*{kategori}" class="form-control">
+                    <option value="">Seçiniz...</option>
+                    <option value="Roman">Roman</option>
+                    <option value="Bilim">Bilim</option>
+                    <option value="Tarih">Tarih</option>
+                    <option value="Java">Java</option>
+                    <option value="Yazılım">Yazılım</option>
+                    <option value="Matematik">Matematik</option>
+                    <option value="Diğer">Diğer</option>
+                </select>
+                <span class="field-error" th:if="${#fields.hasErrors('kategori')}" th:errors="*{kategori}"></span>
+            </div>
+            <div class="form-group">
+                <label>Stok Adedi</label>
+                <input type="number" th:field="*{stokAdedi}" class="form-control" min="0"/>
+            </div>
+        </div>
+
+        <div class="form-group checkbox-group">
+            <label>
+                <input type="checkbox" th:field="*{oduncVerildi}"/>
+                Ödünç verildi
+            </label>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">💾 Kaydet</button>
+            <a th:href="@{/kitaplar}" class="btn btn-outline">İptal</a>
+        </div>
+    </form>
+</main>
+</body>
+</html>

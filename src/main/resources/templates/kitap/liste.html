@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="tr">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Kitap Listesi | Kütüphane YS</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-brand">📚 Kütüphane YS</div>
+    <div class="nav-links">
+        <a th:href="@{/}">Ana Sayfa</a>
+        <a th:href="@{/kitaplar}" class="active">Kitaplar</a>
+        <a th:href="@{/uyeler}">Üyeler</a>
+    </div>
+</nav>
+
+<main class="container">
+
+    <!-- Başarı / Hata mesajları -->
+    <div th:if="${basari}" class="alert alert-success" th:text="${basari}"></div>
+    <div th:if="${hata}" class="alert alert-danger" th:text="${hata}"></div>
+
+    <div class="page-header">
+        <h2>Kitap Listesi
+            <span class="badge" th:text="${toplamKitap} + ' kitap'"></span>
+        </h2>
+        <a th:href="@{/kitaplar/yeni}" class="btn btn-primary">+ Yeni Kitap</a>
+    </div>
+
+    <!-- Arama Formu -->
+    <form th:action="@{/kitaplar}" method="get" class="search-form">
+        <input type="text" name="arama" th:value="${arama}"
+               placeholder="Kitap adı veya yazar ara..."/>
+        <button type="submit" class="btn btn-outline">Ara</button>
+        <a th:if="${arama}" th:href="@{/kitaplar}" class="btn btn-sm">Temizle</a>
+    </form>
+
+    <!-- Kitap Tablosu -->
+    <div class="table-wrapper">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Kitap Adı</th>
+                    <th>Yazar</th>
+                    <th>ISBN</th>
+                    <th>Kategori</th>
+                    <th>Yıl</th>
+                    <th>Stok</th>
+                    <th>Durum</th>
+                    <th>İşlem</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="kitap : ${kitaplar}">
+                    <td th:text="${kitap.id}"></td>
+                    <td th:text="${kitap.ad}"></td>
+                    <td th:text="${kitap.yazar}"></td>
+                    <td><code th:text="${kitap.isbn}"></code></td>
+                    <td><span class="tag" th:text="${kitap.kategori}"></span></td>
+                    <td th:text="${kitap.yayinYili}"></td>
+                    <td th:text="${kitap.stokAdedi}"></td>
+                    <td>
+                        <span th:if="${kitap.oduncVerildi}" class="badge badge-warn">Ödünçte</span>
+                        <span th:unless="${kitap.oduncVerildi}" class="badge badge-ok">Mevcut</span>
+                    </td>
+                    <td class="actions">
+                        <a th:href="@{/kitaplar/{id}/duzenle(id=${kitap.id})}"
+                           class="btn btn-sm btn-outline">Düzenle</a>
+                        <a th:href="@{/kitaplar/{id}/sil(id=${kitap.id})}"
+                           class="btn btn-sm btn-danger"
+                           onclick="return confirm('Bu kitabı silmek istediğinizden emin misiniz?')">Sil</a>
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(kitaplar)}">
+                    <td colspan="9" class="empty-msg">Kayıt bulunamadı.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</main>
+</body>
+</html>
